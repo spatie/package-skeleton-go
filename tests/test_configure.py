@@ -28,6 +28,19 @@ class ConfigureTest(unittest.TestCase):
                 self.assertNotIn("{{repository}}", path.read_text())
             subprocess.run(["go", "mod", "tidy"], cwd=target, check=True)
             subprocess.run(["go", "test", "./..."], cwd=target, check=True)
+            archive_check = ["go", "-C", "scripts/check-module-archive", "run", "."]
+            subprocess.run(archive_check, cwd=target, check=True)
+            fixtures = target / "testdata"
+            fixtures.mkdir()
+            invalid = fixtures / "document's.pdf"
+            invalid.write_bytes(b"fixture")
+            subprocess.run(["go", "test", "./..."], cwd=target, check=True)
+            result = subprocess.run(archive_check, cwd=target, capture_output=True, text=True)
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("document's.pdf", result.stderr)
+            self.assertIn("invalid char", result.stderr)
+            invalid.rename(fixtures / "document.pdf")
+            subprocess.run(archive_check, cwd=target, check=True)
 
     def test_rejects_invalid_package_name_without_modifying_files(self):
         result = subprocess.run([
