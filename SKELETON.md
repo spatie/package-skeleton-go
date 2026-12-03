@@ -21,6 +21,8 @@ php artisan docs:import --repo=spatie/period-go
 
 Use the new repository's name and description. Registration assigns an active ad without waiting for the weekly rotation. Verify that `https://spatie.be/docs/period-go` opens the package docs and `https://spatie.be/github-ad-image/period-go.jpg` returns HTTP 200 with an image content type. Keep the README's repository-specific ad URL, the same pattern used by our Rust packages. GitHub setup alone does not register the package on spatie.be.
 
+For a PHP port, copy both `logo_svg` and `accent_color` from the PHP counterpart's repository record to the Go record on spatie.be. The docs header needs both fields to show the artwork. Use the admin's Repositories → Branding fields, or an authorized Laravel Cloud command that calls Filament's `EditRepository::handleRecordUpdate` so normal model events regenerate the GitHub headers. Do not use raw SQL. Leave counterparts without artwork unchanged. Verify that only those two branding fields and the automatic update timestamp changed, that the PHP record is untouched, and that the live Go docs show the artwork at desktop and narrow widths.
+
 Keep framework-independent modules free of Laravel dependencies. Use `spatie/package-template-laravel-go` when Laravel integration is part of the package's purpose.
 
 Replace the greeting example with the real package and preserve the README headings and support-us ad. For ports, replace the sample docs with the PHP docs' page hierarchy and wording adapted for Go. The `v1` docs alias is independent of the `v0.1.x` module version.
